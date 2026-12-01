@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Afrishore Two-Week Update</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap">
+<style>
+/* VOICE work, exec update. IDEA same report book as November, shorter.
+   PICTURE headline tiles + plan status table. COLOUR teal/deep teal on light, charcoal masthead.
+   TYPE Montserrat + Open Sans. LAYOUT masthead, 4 tiles, then numbered cards; stacks on phones. */
+/* Layout: charcoal masthead, then a single light reading column of numbered report sections (the order is the agenda for the meeting). */
+:root {
+  --teal: #4DB6AC;
+  --deep: #2E7D78;
+  --ink: #212121;
+  --bg: #F3F6F6;
+  --paper: #FFFFFF;
+  --muted: #5E6B6A;
+  --line: #DDE5E4;
+  --tint: #E6F3F1;
+  --display: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  --body: "Open Sans", "Segoe UI", Arial, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.55; }
+a { color: var(--deep); }
+.wrap { max-width: 980px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* Masthead */
+.mast { background: var(--ink); color: #fff; }
+.mast .wrap { padding-block: 44px 40px; }
+.eyebrow { font-family: var(--display); font-size: 11.5px; font-weight: 700; letter-spacing: 2.4px; text-transform: uppercase; color: var(--teal); }
+.mast h1 { font-family: var(--display); font-weight: 800; font-size: clamp(28px, 4.6vw, 42px); line-height: 1.12; margin: 10px 0 14px; text-wrap: balance; }
+.mast p.lede { max-width: 66ch; color: #D6DEDD; margin: 0; font-size: 16px; }
+.mast .meta { margin-top: 18px; font-size: 12.5px; color: #A9B6B4; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+
+/* Sections */
+main .wrap { padding-block: 28px 56px; display: grid; gap: 22px; }
+section.card { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 28px clamp(18px, 3.4vw, 34px); min-width: 0; }
+.sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+.sec-num { font-family: var(--display); font-weight: 800; color: var(--teal); font-size: 15px; font-variant-numeric: tabular-nums; }
+h2 { font-family: var(--display); font-size: clamp(20px, 2.6vw, 24px); line-height: 1.25; margin: 0; text-wrap: balance; }
+.sec-sub { color: var(--muted); margin: 6px 0 20px; max-width: 70ch; }
+h3 { font-family: var(--display); font-size: 15.5px; margin: 22px 0 10px; }
+
+/* Headline tiles */
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.tile { border: 1px solid var(--line); border-radius: 8px; padding: 18px 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.tile .big { font-family: var(--display); font-weight: 800; font-size: 30px; line-height: 1; color: var(--deep); font-variant-numeric: tabular-nums; }
+.tile .what { font-family: var(--display); font-weight: 700; font-size: 14px; }
+.tile .why { font-size: 13px; color: var(--muted); line-height: 1.45; }
+.tile.solid { background: var(--deep); border-color: var(--deep); color: #fff; }
+.tile.solid .big, .tile.solid .what { color: #fff; }
+.tile.solid .why { color: #D8EEEB; }
+
+/* Stat strip */
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.stat { padding: 16px; border-right: 1px solid var(--line); min-width: 0; }
+.stat:last-child { border-right: 0; }
+.stat .n { font-family: var(--display); font-weight: 800; font-size: 26px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.stat .d { font-size: 12.5px; font-weight: 700; color: var(--deep); }
+.stat .l { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+/* Tables */
+.tbl { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 560px; }
+th { text-align: left; font-family: var(--display); font-size: 10.5px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); padding: 9px 10px; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.chip { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 99px; background: var(--tint); color: var(--deep); white-space: nowrap; }
+.chip.dark { background: var(--ink); color: #fff; }
+.chip.grey { background: #ECEFEF; color: var(--muted); }
+
+/* Notes and quotes */
+.note { background: var(--tint); border-radius: 8px; padding: 14px 18px; font-size: 14px; margin-top: 16px; }
+.note.ink { background: #EEF0F0; }
+.note strong { color: var(--ink); }
+blockquote { margin: 14px 0 0; padding: 16px 20px; border-left: 4px solid var(--teal); background: #F7FAFA; font-size: 14.5px; }
+blockquote cite { display: block; margin-top: 8px; font-style: normal; font-size: 12.5px; color: var(--muted); }
+
+/* Case studies */
+.cases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.case { border: 1px solid var(--line); border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.case .tag { font-family: var(--display); font-size: 10.5px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.case .fig { font-family: var(--display); font-weight: 800; font-size: 26px; color: var(--deep); line-height: 1.05; }
+.case .t { font-weight: 700; font-size: 14.5px; }
+.case p { margin: 0; font-size: 13.5px; color: #3D4847; }
+.case a { font-size: 12.5px; margin-top: auto; }
+
+/* Lists */
+ul.done { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+ul.done li { position: relative; padding-left: 22px; font-size: 14px; }
+ul.done li::before { content: ""; position: absolute; left: 2px; top: 7px; width: 9px; height: 9px; border-radius: 2px; background: var(--teal); }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; }
+
+/* Plan */
+.plan { display: grid; gap: 12px; counter-reset: p; }
+.step { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
+.step .k { counter-increment: p; font-family: var(--display); font-weight: 800; font-size: 22px; color: #fff; background: var(--deep); border-radius: 6px; height: 44px; display: grid; place-items: center; }
+.step .k::before { content: counter(p); }
+.step h4 { font-family: var(--display); font-size: 15px; margin: 0 0 4px; }
+.step p { margin: 0; font-size: 13.5px; color: #3D4847; }
+.step .why { margin-top: 6px; font-size: 12.5px; color: var(--muted); }
+
+/* Chart */
+.chart { overflow-x: auto; margin-top: 8px; }
+.chart svg { display: block; min-width: 600px; width: 100%; height: auto; font-family: var(--body); }
+.legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+.src { font-size: 12px; color: var(--muted); margin-top: 12px; }
+.part { padding: 18px 2px 0; }
+.part .pl { font-family: var(--display); font-size: 11.5px; font-weight: 700; letter-spacing: 2.4px; text-transform: uppercase; color: var(--teal); }
+.part h2 { font-size: clamp(24px, 3.4vw, 30px); margin-top: 4px; }
+.part p { margin: 6px 0 0; color: var(--muted); max-width: 70ch; }
+.moves { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px; color: var(--muted); }
+footer { text-align: center; font-size: 12px; color: var(--muted); padding-bottom: 32px; }
+
+@media (max-width: 760px) {
+  .tiles, .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat:nth-child(2) { border-right: 0; }
+  .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .cases, .two { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 420px) {
+  .tiles { grid-template-columns: minmax(0, 1fr); }
+}
+@media print {
+  body { background: #fff; font-size: 12px; }
+  section.card { break-inside: avoid; border-color: #ccc; }
+  .mast { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+.st { font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 99px; white-space: nowrap; display:inline-block }
+.st.done { background: var(--deep); color: #fff; }
+.st.prog { background: var(--tint); color: var(--deep); }
+.st.next { background: #ECEFEF; color: var(--muted); }
+td ul { margin: 0; padding-left: 18px; }
+td li { margin: 2px 0; }
+.tbl td.you { background: var(--tint); font-weight: 700; }
+th.you { color: var(--deep); }
+.pos { font-family: var(--display); font-weight: 800; color: var(--deep); }
+.step .meta2 { margin-top: 6px; font-size: 12.5px; color: var(--muted); }
+</style>
+
+</head>
+<body>
+<header class="mast">
+  <div class="wrap">
+    <div class="eyebrow">Afrishore Group · Two-week update</div>
+    <h1>1 December 2026: two new website leads, and buyers finding us without searching our name</h1>
+    <div class="meta"><span>Period: 16 to 30 November 2026</span><span>Prepared by Danny Schaffer</span></div>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+<section class="card" aria-labelledby="h0">
+  <div class="sec-head"><span class="sec-num">00</span><h2 id="h0">The short version</h2></div>
+  <p class="sec-sub">The website is producing enquiries, Google is sending buyers who didn't search for us by name, and AI assistants name Afrishore more often than the South African BPOs we compete with.</p>
+  <div class="tiles">
+    <div class="tile solid">
+      <div class="big">2</div>
+      <div class="what">New warm leads from the website</div>
+      <div class="why">Staydium Travel and Hymans (actuarial, for Quant), both logged in Bitrix on 30 November and 1 December.</div>
+    </div>
+    <div class="tile">
+      <div class="big">5</div>
+      <div class="what">Buyer-market form submissions</div>
+      <div class="why">From the US and UK, 16 to 30 November. Up from 2 in the first half of November.</div>
+    </div>
+    <div class="tile">
+      <div class="big">4 of 5</div>
+      <div class="what">AI assistants name Afrishore</div>
+      <div class="why">For "best call center outsourcing companies in South Africa for US businesses". Hugo is named by 3, 1840 &amp; Company by 1, TDS by none.</div>
+    </div>
+    <div class="tile">
+      <div class="big">10 → 33</div>
+      <div class="what">UK clicks from Google</div>
+      <div class="why">Buyer-market impressions up 34%. 9 UK clicks came from people searching "NOC outsourcing", not our name.</div>
+    </div>
+  </div>
+</section>
+
+<section class="card" aria-labelledby="h1">
+  <div class="sec-head"><span class="sec-num">01</span><h2 id="h1">Leads and enquiries</h2></div>
+  <p class="sec-sub">For the first time this update counts every form submitted on the website, not only the leads logged in Bitrix. We will report both from now on.</p>
+  <div class="two">
+    <div>
+      <h3>New website leads in Bitrix</h3>
+      <div class="tbl"><table style="min-width:0">
+        <thead><tr><th>Company</th><th>Area</th><th>Logged</th><th>Stage</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Staydium Travel</strong></td><td>Travel</td><td class="num">1 Dec</td><td><span class="chip">Warm lead</span></td></tr>
+          <tr><td><strong>Hymans</strong></td><td>FSO, actuarial (Quant)</td><td class="num">30 Nov</td><td><span class="chip">Warm lead</span></td></tr>
+        </tbody>
+      </table></div>
+      <p class="src">Both are in the areas we've been building content and proof for: travel (the ferry case study, travel articles, the Global BPO Index listing) and the new actuarial offer.</p>
+    </div>
+    <div>
+      <h3>Forms submitted from buyer markets</h3>
+      <div class="tbl"><table style="min-width:0">
+        <thead><tr><th>Date</th><th>Country</th><th>Where</th></tr></thead>
+        <tbody>
+          <tr><td class="num">24 Nov</td><td>UK</td><td>Contact page</td></tr>
+          <tr><td class="num">29 Nov</td><td>US</td><td>Contact page (2 submissions)</td></tr>
+          <tr><td class="num">30 Nov</td><td>UK</td><td>Contact page</td></tr>
+          <tr><td class="num">30 Nov</td><td>US</td><td>Travel service page enquiry form</td></tr>
+        </tbody>
+      </table></div>
+      <p class="src">5 submissions, against 2 from 1 to 15 November (US and Australia). A further 7 people started a form without sending it.</p>
+    </div>
+  </div>
+  <div class="note"><strong>What this shows:</strong> service pages and the contact page are now converting buyer-market visitors. The travel page's own form brought in an enquiry on 30 November. Numbers are still small, so we'll show them as a running count each month rather than call a trend.</div>
+</section>
+
+<section class="card" aria-labelledby="h2">
+  <div class="sec-head"><span class="sec-num">02</span><h2 id="h2">Google: more visibility, and the UK is moving</h2></div>
+  <p class="sec-sub">Google Search Console, 15 to 28 November compared with 1 to 14 November.</p>
+  <div class="stats">
+    <div class="stat"><div class="n">14,832</div><div class="d">+34% (was 11,106)</div><div class="l">Impressions, buyer markets</div></div>
+    <div class="stat"><div class="n">51</div><div class="d">was 44</div><div class="l">Clicks, buyer markets</div></div>
+    <div class="stat"><div class="n">33</div><div class="d">was 10</div><div class="l">Clicks from the UK</div></div>
+    <div class="stat"><div class="n">20.8</div><div class="d">was 35.4</div><div class="l">Average UK position</div></div>
+  </div>
+
+  <h3>Buyer searches where we're on Google page 1</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>What the buyer searched</th><th>Market</th><th>Position</th></tr></thead>
+    <tbody>
+      <tr><td>best south african outsourcing companies for financial services operations</td><td>US, UK, Canada</td><td class="num"><span class="pos">1</span></td></tr>
+      <tr><td>best client service companies</td><td>UK</td><td class="num"><span class="pos">4.1</span></td></tr>
+      <tr><td>aml screening for igaming</td><td>US</td><td class="num"><span class="pos">4.6</span></td></tr>
+      <tr><td>are there iso 27001 certified outsourced customer support teams in the uk</td><td>UK</td><td class="num"><span class="pos">5.3</span></td></tr>
+      <tr><td>bpo anti money laundering</td><td>US</td><td class="num"><span class="pos">5.5</span></td></tr>
+      <tr><td>noc outsourcing (9 clicks)</td><td>UK</td><td class="num"><span class="pos">5.8</span></td></tr>
+      <tr><td>best customer service outsourcing companies for uk businesses</td><td>UK</td><td class="num"><span class="pos">7.1</span></td></tr>
+      <tr><td>best customer support outsourcing company for a fast-growing startup</td><td>UK</td><td class="num"><span class="pos">7.1</span></td></tr>
+      <tr><td>aml outsourcing</td><td>Canada</td><td class="num"><span class="pos">7.8</span></td></tr>
+      <tr><td>best customer support outsourcing service</td><td>UK</td><td class="num"><span class="pos">8.3</span></td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><strong>Why this matters:</strong> several of these are long, question-style searches, the kind AI assistants run behind the scenes when they build an answer. Holding page 1 for them puts our pages in front of both buyers and the AI tools. The NOC article shows the pattern working: page 1 on Google, real clicks, and ChatGPT now uses it as a source when asked what an outsourced NOC costs.</div>
+</section>
+
+<section class="card" aria-labelledby="h3">
+  <div class="sec-head"><span class="sec-num">03</span><h2 id="h3">How we compare with the South African BPOs buyers also find</h2></div>
+  <p class="sec-sub">A competitor benchmark run on 1 December against the three South African BPOs that sell to US buyers and appear most often next to us: 1840 &amp; Company, Hugo and TDS Global Solutions. Directories like Outsource Accelerator and GoodFirms are left out; we treat them as places to be listed.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Measure</th><th class="you">Afrishore</th><th>1840 &amp; Co</th><th>Hugo</th><th>TDS</th></tr></thead>
+    <tbody>
+      <tr><td>AI assistants naming them (of 5): best SA call center companies for US businesses</td><td class="you num">4</td><td class="num">1</td><td class="num">3</td><td class="num">0</td></tr>
+      <tr><td>Named in Google's AI Overview</td><td class="you">Yes, the only one</td><td>No</td><td>No</td><td>No</td></tr>
+      <tr><td>Google US: "south africa bpo"</td><td class="you num">4</td><td class="num">19</td><td class="num">2</td><td class="num">not top 30</td></tr>
+      <tr><td>Google US: "bpo in south africa"</td><td class="you num">9</td><td class="num">not top 30</td><td class="num">not top 30</td><td class="num">not top 30</td></tr>
+      <tr><td>Google US: "b2b lead generation and appointment setting services"</td><td class="you num">18</td><td class="num">not top 30</td><td class="num">not top 30</td><td class="num">not top 30</td></tr>
+      <tr><td>Google US: "call center outsourcing south africa"</td><td class="you num">not top 30</td><td class="num">8</td><td class="num">20</td><td class="num">5</td></tr>
+      <tr><td>Domain authority (0 to 100)</td><td class="you num">8</td><td class="num">33</td><td class="num">27</td><td class="num">26</td></tr>
+      <tr><td>Websites linking to them</td><td class="you num">460</td><td class="num">1,126</td><td class="num">1,230</td><td class="num">846</td></tr>
+      <tr><td>Homepage load (largest element, desktop)</td><td class="you num">4.5s</td><td class="num">1.7s</td><td class="num">0.5s</td><td class="num">1.8s</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><strong>The read:</strong> on AI answers and core BPO searches Afrishore is already ahead, even though every rival has 2 to 4 times our authority. In November, ChatGPT, Perplexity and Google's AI Overview named us for the best BPO companies in South Africa; Gemini now names us as well. Our content is doing the heavy lifting. The gap is outside authority (who links to and mentions us) and the call center page, and both are in the plan below.</div>
+  <p class="src">Rankings: Ubersuggest US results, captured late September to early October 2026. AI answers: MentionScout, ChatGPT, Gemini, Perplexity, Google AI Overviews and Google AI Mode, 30 November 2026. Authority and links: Ubersuggest. Load time: Google PageSpeed.</p>
+</section>
+
+<section class="card" aria-labelledby="h4">
+  <div class="sec-head"><span class="sec-num">04</span><h2 id="h4">What shipped</h2></div>
+  <div class="two">
+    <div>
+      <h3>Proof buyers and AI can check</h3>
+      <ul class="done">
+        <li><a href="https://afrishorebpo.com/awards/">Awards page</a> live (25 November) and in the main menu under About, with an awards strip on all 196 blog posts.</li>
+        <li>BPESA Top GBS Operator: Medium news post live (26 November), also covered by Outsource Accelerator news.</li>
+        <li>Case studies added to the main menu under About, and to the GoodFirms portfolio, the profile Gemini quotes.</li>
+        <li>Global BPO Index profile claimed and updated with the ferry case study. Perplexity cites that directory for travel call center questions.</li>
+        <li>The Offshore Edge newsletter, Issue 01, sent to 257 people on 1 December, with the BPESA win, the CNBC Africa feature and South Africa vs the Philippines.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Fixes for what Google and AI read</h3>
+      <ul class="done">
+        <li>Client results added to the travel and accounts receivable service pages and to 5 healthcare articles (1 December), so buyers see proof where they decide.</li>
+        <li>Wrong company facts (750 seats, 20+ years) removed from 6 more pages, including the travel, iGaming and collections service pages. 28 pages corrected in total.</li>
+        <li>The /call-center/ address, which had sent visitors to the homepage since April, now points to the right page.</li>
+        <li>Duplicate and out-of-date FAQ data removed from 25 articles, so search engines read one current version.</li>
+        <li>New search snippet on the AML article (position 5), live 30 November.</li>
+        <li>15 articles written across three weekly batches, including a full rewrite of the call center outsourcing page.</li>
+        <li>Competitor benchmark against 1840 &amp; Company, Hugo and TDS (section 03), to re-run every month.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="card" aria-labelledby="h5">
+  <div class="sec-head"><span class="sec-num">05</span><h2 id="h5">Progress on the November plan</h2></div>
+  <p class="sec-sub">The five steps from the November report, 17 November to 15 December.</p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Step</th><th>Status</th><th>Where it stands</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1. Get into the round-ups AI cites</strong></td><td><span class="st prog">In progress</span></td><td><ul><li>Travel: Global BPO Index done. Simplycontact's list was dropped: it is a competitor's own ranking with no way in. Worldwide Call Centers turned out to be a referral broker, so joining is optional and Anton's call.</li><li>UK customer service and AML lists are next.</li></ul></td></tr>
+        <tr><td><strong>2. Turn page-1 rankings into clicks</strong></td><td><span class="st prog">In progress</span></td><td><ul><li>AML snippet live 30 November; we measure clicks from 21 December.</li><li>Offshore administrative solutions: new title and snippet go live with this week's upload.</li></ul></td></tr>
+        <tr><td><strong>3. Put client proof on the pages that need to rank</strong></td><td><span class="st prog">Partly done</span></td><td><ul><li>Done: case studies in the menu, on GoodFirms and on Global BPO Index.</li><li>Done 1 December: client results now on the travel page (ferry: 70 to 250 agents, 85% CSAT) and the accounts receivable page (+33%, 5x, 7 record months), and the neurology lab results (65% to 98% of calls answered) on 5 healthcare articles.</li><li>Next: the fourth case study (ITO).</li></ul></td></tr>
+        <tr><td><strong>4. Build outside authority</strong></td><td><span class="st prog">In progress</span></td><td><ul><li>November Outsource Accelerator article reviewed and returned with corrections (26 November).</li><li>BPESA win covered by Outsource Accelerator and a BPESA member update.</li><li>Partner pages and the monthly data story start in December.</li></ul></td></tr>
+        <tr><td><strong>5. Keep publishing, more specialised</strong></td><td><span class="st done">On track</span></td><td><ul><li>15 articles written in the period, 5 a week.</li></ul></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card" aria-labelledby="h6">
+  <div class="sec-head"><span class="sec-num">06</span><h2 id="h6">Where we're going next</h2></div>
+  <p class="sec-sub">The November plan continues. The competitor benchmark adds two clear priorities: the call center page and outside authority.</p>
+  <div class="plan">
+    <div class="step"><div class="k"></div><div>
+      <h4>Win "call center outsourcing south africa"</h4>
+      <p>The highest-value search we target, and the one where TDS (5th) and 1840 (8th) beat us. The rewritten page, a buyer's guide in place of the old list format, is written and goes live with the next upload. We'll also add links to it from related articles and service pages: ours has 32 internal links, the rivals' 65 to 125.</p>
+      <div class="meta2">Done when: top 20 on Google US. Measured in the monthly benchmark.</div>
+    </div></div>
+    <div class="step"><div class="k"></div><div>
+      <h4>Get into the lists AI reads for UK and AML questions</h4>
+      <p>We checked every source the AI assistants cite for UK customer service. The Manifest and Clutch's UK lists only show providers with a UK location, so we're adding our London office to our Clutch profile. We're also asking Outsource Accelerator to name us in its UK call centre guide. For AML, every cited list belongs to a competitor, so our own AML pages and directory profiles do that job.</p>
+      <div class="meta2">Done when: Afrishore appears on The Manifest's and Clutch's UK lists.</div>
+    </div></div>
+    <div class="step"><div class="k"></div><div>
+      <h4>Close the authority gap</h4>
+      <p>Every rival links from Crunchbase, so we complete our Crunchbase profile. Then UK customer service and AML round-ups, December's Outsource Accelerator article, BPESA member news and a monthly data story (cost, ramp time, attrition) for trade press.</p>
+      <div class="meta2">Done when: 600 linking websites (from 460) and domain authority 15 (from 8). This takes months; we report progress monthly.</div>
+    </div></div>
+    <div class="step"><div class="k"></div><div>
+      <h4>Speed up the homepage</h4>
+      <p>The homepage takes 4.5 seconds to show its main content; rivals take 0.5 to 1.8. Compress the hero image and defer unused scripts.</p>
+      <div class="meta2">Done when: under 2.5 seconds on desktop.</div>
+    </div></div>
+    <div class="step"><div class="k"></div><div>
+      <h4>Measure the same way every month</h4>
+      <p>Re-run the five buyer questions across the AI assistants, the competitor benchmark and the form count, so the December report compares like with like.</p>
+      <div class="meta2">Next run: before the mid-December report.</div>
+    </div></div>
+  </div>
+
+  <h3>December targets</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Measure</th><th>Start of plan</th><th>Target</th></tr></thead>
+    <tbody>
+      <tr><td>Main service pages on Google page 1 (buyer markets)</td><td>0 of 6</td><td>2 of 6</td></tr>
+      <tr><td>AI assistants naming Afrishore on the five buyer questions</td><td>4 mentions on 2 questions</td><td>First mention on travel, UK customer service or AML</td></tr>
+      <tr><td>Website leads with a recorded source</td><td>Entered by hand</td><td>Contact form connected to the CRM, with "How did you hear about us?". In progress: the form currently feeds VBOUT, so the Bitrix connection is being set up.</td></tr>
+      <tr><td>AI assistants naming Afrishore for best SA call center companies</td><td>4 of 5</td><td>Hold 4 of 5, aim for 5</td></tr>
+    </tbody>
+  </table></div>
+  <p class="src">Sources: Google Search Console and Google Analytics 4 (buyer markets: US, UK, Australia, Canada, Ireland), Bitrix CRM, MentionScout AI answer export (30 November 2026), Ubersuggest and Google PageSpeed (competitor benchmark, 1 December 2026), WordPress, MailerLite.</p>
+</section>
+
+</div>
+</main>
+<footer>Afrishore Group · Marketing</footer>
+
+</body>
+</html>
